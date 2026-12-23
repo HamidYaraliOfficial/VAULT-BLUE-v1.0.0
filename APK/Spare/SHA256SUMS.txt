@@ -1,0 +1,2 @@
+95eefc73f45d730f9489e85b749f54debcb9a9bd7cadc1617a0f6096f632c31a  vault-blue-1.0.0-release-B.apk
+639d94780334a46be49f42cb39986b90357c0bb42d99d9c908dec7a8839efeed  vault-blue-1.0.0-release-C.apk

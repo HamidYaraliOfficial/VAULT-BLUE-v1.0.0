@@ -1,0 +1,38 @@
+VAULT BLUE 1.0.0 — APK certificate & build facts / مشخصات گواهی و ساخت
+============================================================
+
+MAIN   APK/vault-blue-1.0.0-release.apk                  package ir.hamidyarali.vaultblue
+SPARE  APK/Spare/vault-blue-1.0.0-release-B.apk          package ir.hamidyarali.vaultblue.app
+SPARE  APK/Spare/vault-blue-1.0.0-release-C.apk          package ir.yarali.vaultblue
+(identical apart from the package name; same signing key; publish only ONE)
+
+vault-blue-1.0.0-release.apk  sha256 ec4c921456211779be17123074bd150aff4a12a0baaa19db9ae0581ed8cb4e3c  (456837 bytes)
+Spare/vault-blue-1.0.0-release-B.apk  sha256 95eefc73f45d730f9489e85b749f54debcb9a9bd7cadc1617a0f6096f632c31a  (456837 bytes)
+Spare/vault-blue-1.0.0-release-C.apk  sha256 639d94780334a46be49f42cb39986b90357c0bb42d99d9c908dec7a8839efeed  (456837 bytes)
+
+versionName 1.0.0  versionCode 10000  minSdk 24  targetSdk 34 | Permissions: none | allowBackup=false debuggable=false cleartext=false
+
+--- apksigner verify --print-certs (main APK, min-sdk 23) ---
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Hamid Yarali, OU=Vault Blue, O=Hamid Yarali
+Signer #1 certificate SHA-256 digest: da4108a44aa3ef7b5b887e8580fdf59e151db0603fda36632f498dcc8415ebe3
+Signer #1 certificate SHA-1 digest: 6ce7d717c9de96d7fa545d2682667e82b666111a
+Signer #1 certificate MD5 digest: 341b9a01fd606736723abbcf924bbbb3
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: 1732a1e35a28665f861bf34d2c9c41672a1daebb7b4727d39e281b6501cd7aec
+Signer #1 public key SHA-1 digest: ef0679e5baefdea8833c20076dd513aa513517b9
+Signer #1 public key MD5 digest: 9dfaea3d485ac59a26d3a8e4d05703d9
+
+Owner: CN=Hamid Yarali, OU=Vault Blue, O=Hamid Yarali
+Issuer: CN=Hamid Yarali, OU=Vault Blue, O=Hamid Yarali
+Valid from: Wed Dec 16 13:37:18 PST 2026 until: Fri Dec 08 13:37:18 PST 2056
+Signature algorithm name: SHA384withRSA
+
+Signed with the dedicated release key in Keystore/ (created in the cloud build environment — see KEYSTORE_INFO.txt).
