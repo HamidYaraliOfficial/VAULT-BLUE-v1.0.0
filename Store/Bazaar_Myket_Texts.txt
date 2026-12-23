@@ -1,0 +1,190 @@
+================================================================================
+ متن‌های آمادهٔ ثبت برنامه در کافه‌بازار و مایکت  |  Store listing texts (Bazaar + Myket)
+ VAULT BLUE  ·  گاوصندوق هوشمند رمزها و اطلاعات شخصی
+ سازندگان / Developers:  حمید یارعلی (Hamid Yarali)  ·  حامد یارعلی (Hamed Yarali)
+================================================================================
+این یک «برنامهٔ کاربردی» است، نه بازی. (This is a utility app, NOT a game.)
+هر بخش را مستقیماً در فیلد مربوط کپی کنید. / Copy each block into the matching field.
+
+--------------------------------------------------------------------------------
+ ۱) نام فارسی برنامه  /  Persian app name
+--------------------------------------------------------------------------------
+گاوصندوق هوشمند رمزها و اطلاعات شخصی
+
+--------------------------------------------------------------------------------
+ ۲) نام انگلیسی برنامه  /  English app name
+--------------------------------------------------------------------------------
+VAULT BLUE
+
+(طبق قوانین بازار: در نام برنامه قیمت، امتیاز، ایموجی و نماد وجود ندارد.
+ Per the market rules: the names contain no price, rating, emoji or symbols.)
+
+--------------------------------------------------------------------------------
+ ۳) توضیحات کوتاه فارسی  /  Short description (Persian)
+--------------------------------------------------------------------------------
+نگهداری آفلاین و رمزگذاری‌شدهٔ رمزها، کدهای دومرحله‌ای و اطلاعات شخصی
+
+--------------------------------------------------------------------------------
+ ۴) توضیحات کوتاه انگلیسی  /  Short description (English)
+--------------------------------------------------------------------------------
+Offline encrypted vault for passwords, 2-step codes and personal data
+
+(سقف دقیق نویسهٔ این فیلد را من نمی‌دانم؛ هر دو متن حدود ۷۰ نویسه‌اند. اگر پنل بازار/مایکت
+ محدودیت کمتری نشان داد، جملهٔ اول را کوتاه کنید.
+ I do not know the exact character limit of this field; both texts are ~70 characters.)
+
+--------------------------------------------------------------------------------
+ ۵) توضیحات کامل فارسی  /  Full description (Persian)
+--------------------------------------------------------------------------------
+«گاوصندوق هوشمند رمزها و اطلاعات شخصی» (Vault Blue) یک برنامهٔ کاربردی برای نگهداری امن رمزها و اطلاعات مهم شماست. همهٔ داده‌ها فقط روی گوشی خودتان و به‌صورت رمزگذاری‌شده ذخیره می‌شوند. برنامه حساب کاربری، سرور و ردیابی ندارد، هیچ مجوزی از اندروید نمی‌خواهد (حتی مجوز اینترنت) و هیچ تبلیغ یا خرید درون‌برنامه‌ای ندارد.
+
+چه چیزهایی را می‌توانید نگه دارید؟
+- رمز و نام کاربری سایت‌ها و برنامه‌ها، ایمیل و شبکه‌های اجتماعی
+- کارت بانکی و شماره شبا، مدارک هویتی، لایسنس‌ها
+- رمز وای‌فای (با ساخت QR)، اطلاعات سرور و پایگاه داده، کلیدها و رازهای توسعه‌دهندگان
+- یادداشت امن، فیلدهای دلخواه، تاریخچهٔ رمز، برچسب و مورد علاقه، سطل زبالهٔ ۳۰ روزه
+
+امنیت و رمزنگاری
+- کلید از رمز اصلی شما با Argon2id ساخته می‌شود (روی دستگاه‌های بسیار قدیمی که WebAssembly ندارند، PBKDF2-SHA512)
+- رمزگذاری هر رکورد با AES-256-GCM و IV تصادفی و فراداده احرازشده
+- کلید بازیابی و کیت اضطراری برای وقتی که رمز اصلی را فراموش کنید
+- قفل خودکار، قفل هنگام خروج از برنامه، مسدودسازی اسکرین‌شات و پیش‌نمایش برنامه‌های اخیر
+- کپی حساس و پاک‌شدن خودکار کلیپ‌بورد (تا حد امکان؛ اندروید ممکن است محدود کند)
+
+کدهای دومرحله‌ای (TOTP و HOTP)
+- مطابق RFC 6238 و RFC 4226، الگوریتم‌های SHA-1 و SHA-256 و SHA-512، کدهای ۶ تا ۸ رقمی
+- ورود QR از روی تصویر یا اسکرین‌شات (بدون نیاز به دوربین)، خروجی QR و اصلاح ساعت
+
+مرکز امنیت
+- امتیاز امنیتی شفاف: دلیل کسر هر امتیاز نمایش داده می‌شود
+- تشخیص رمز ضعیف، تکراری، قدیمی، حساب‌های بدون کد دومرحله‌ای و اسناد در آستانهٔ انقضا
+- دستیار بهبود و تایم‌لاین امنیتی
+
+ابزارها
+- مولد رمز، عبارت عبور و پین با تولید تصادفی رمزنگاری‌شده و ۱۰ قالب آماده
+- بررسی قدرت رمز، بررسی آفلاین لینک و فیشینگ (دامنه‌های شبیه‌سازی‌شده)
+- نمایشگر گواهی X.509 و اثر انگشت کلید عمومی SSH، ساخت فایل .env، رمزگذاری فایل
+
+پشتیبان‌گیری و انتقال
+- پشتیبان رمزگذاری‌شده با بررسی سلامت، آزمایش بازیابی و بازیابی در گوشی دیگر
+- بستهٔ اشتراک رمزگذاری‌شده با رمز مستقل، ورود CSV/JSON با پیش‌نمایش و خروجی رمزگذاری‌شده
+
+رابط کاربری
+- فارسی (راست‌به‌چپ، ارقام و تقویم فارسی) و انگلیسی
+- پوستهٔ روشن، تیره و سرمه‌ای، چهار رنگ تأکید، حجم بسیار کم
+
+آنچه در این نسخه وجود ندارد (برای شفافیت)
+- قفل با اثر انگشت یا چهره، سرویس تکمیل خودکار (Autofill) و Passkey
+- همگام‌سازی آنلاین و گاوصندوق خانواده یا تیم (این برنامه عمداً آفلاین است)
+- جست‌وجوی آنلاین نشت رمز: فقط فهرست آفلاین رمزهای بسیار رایج بررسی می‌شود
+- پشتیبان‌گیری خودکار زمان‌بندی‌شده و تشخیص روت
+- اسکن QR با دوربین زنده: QR فقط از روی تصویر خوانده می‌شود
+
+نکتهٔ مهم
+اگر رمز اصلی و کلید بازیابی هر دو گم شوند، هیچ‌کس، از جمله سازندگان، نمی‌تواند اطلاعات شما را بازیابی کند. کلید بازیابی را روی کاغذ و در جای امن نگه دارید و به‌طور منظم پشتیبان بگیرید. این برنامه جایگزین امنیت کلی گوشی نیست: روی گوشی آلوده یا روت‌شده هیچ برنامه‌ای نمی‌تواند امنیت کامل بدهد.
+
+نیازمندی: اندروید ۷٫۰ یا بالاتر. بدون مجوز، بدون اینترنت، بدون تبلیغات.
+سازندگان: حمید یارعلی و حامد یارعلی
+
+--------------------------------------------------------------------------------
+ ۶) توضیحات کامل انگلیسی  /  Full description (English)
+--------------------------------------------------------------------------------
+VAULT BLUE is a utility app that keeps your passwords and important personal information safe. Everything is stored only on your own phone, encrypted. There is no account, no server and no tracking; the app requests no Android permissions at all (not even Internet), and it has no ads and no in-app purchases.
+
+What you can store
+- Website and app logins, email and social accounts
+- Bank cards and IBAN, identity documents, licenses
+- Wi-Fi passwords (with QR), server and database details, developer keys and secrets
+- Secure notes, custom fields, password history, tags and favorites, a 30-day trash
+
+Security and encryption
+- Your key is derived from your master password with Argon2id (PBKDF2-SHA512 only on very old devices without WebAssembly)
+- Every record is sealed with AES-256-GCM using a random IV and authenticated metadata
+- Recovery key and emergency kit in case you forget the master password
+- Auto-lock, lock when leaving the app, screenshot and Recent-apps preview blocking
+- Sensitive copy with automatic clipboard clearing (best effort; Android may limit it)
+
+2-step codes (TOTP and HOTP)
+- RFC 6238 and RFC 4226, SHA-1, SHA-256 and SHA-512, 6 to 8 digits
+- QR import from an image or screenshot (no camera needed), QR export and clock correction
+
+Security Center
+- A transparent security score: every deducted point is explained
+- Detects weak, reused and old passwords, accounts without 2-step codes and expiring documents
+- Improvement assistant and a security timeline
+
+Tools
+- Password, passphrase and PIN generator using a cryptographically secure random source, with 10 presets
+- Password strength check, offline link and phishing checker (look-alike domains)
+- X.509 certificate viewer, SSH public-key fingerprints, .env builder and file encryption
+
+Backup and transfer
+- Encrypted backup with integrity check, test restore, and restore on another phone
+- Encrypted share package with its own password, CSV/JSON import with preview, encrypted export
+
+Interface
+- Persian (right-to-left, Persian digits and calendar) and English
+- Light, dark and navy themes, four accent colors, very small download
+
+Not included in this version (for transparency)
+- Fingerprint or face unlock, Autofill service and Passkeys
+- Online sync and family or team vaults (this app is offline by design)
+- Online breach lookup: only an offline list of very common passwords is checked
+- Scheduled automatic backups and root detection
+- Live camera QR scanning: QR codes are read from an image only
+
+Important
+If you lose both the master password and the recovery key, nobody, including the developers, can recover your data. Keep the recovery key on paper in a safe place and back up regularly. This app does not replace general phone security: no app can fully protect a compromised or rooted phone.
+
+Requires Android 7.0 or newer. No permissions, no internet, no ads.
+Developers: Hamid Yarali and Hamed Yarali
+
+--------------------------------------------------------------------------------
+ ۷) یادداشت برای بازبین (Reviewer note) — در بخش توضیحات بازبین/ملاحظات قرار دهید
+--------------------------------------------------------------------------------
+(نام بسته را مطابق APK که آپلود می‌کنید بنویسید: APK اصلی = ir.hamidyarali.vaultblue ؛ نسخهٔ یدکی B = ir.hamidyarali.vaultblue.app ؛ نسخهٔ یدکی C = ir.yarali.vaultblue)
+FA:
+- نام بسته: ir.hamidyarali.vaultblue  |  نسخه: 1.0.0 (versionCode 10000)  |  حداقل اندروید: 7.0 (API 24)  |  targetSdk 34
+- فایل با کلید ریلیز اختصاصی همین برنامه امضا شده (v1+v2+v3). SHA-256 گواهی:
+  da4108a44aa3ef7b5b887e8580fdf59e151db0603fda36632f498dcc8415ebe3
+- هیچ مجوزی (uses-permission) تعریف نشده؛ برنامه کاملاً آفلاین است و هیچ داده‌ای جمع‌آوری یا ارسال نمی‌کند. تبلیغ یا خرید درون‌برنامه‌ای ندارد.
+- این یک برنامهٔ کاربردی است (نه بازی). محتوا، متن‌ها و آیکون اصیل و ساختهٔ سازندگان است؛ مجوز اجزای متن‌باز در مخزن (LICENSES.txt) آمده است.
+- راهنمای آزمون سریع: برنامه را باز کنید ← «ساخت گاوصندوق» ← یک رمز اصلی (مثلاً یک عبارت طولانی) وارد و تکرار کنید ← کلید بازیابی را در صفحهٔ بعد بنویسید (آخرین گروه ۴ نویسه‌ای را وارد و تیک را بزنید) ← تب «گاوصندوق» ← دکمهٔ + ← «رمز / ورود» ← ذخیره. تب «احراز هویت» برای کدهای دومرحله‌ای و تب «ابزارها» برای مولد رمز است.
+- توجه: به‌دلیل حفاظت از حریم خصوصی (FLAG_SECURE) گرفتن اسکرین‌شات داخل برنامه عمداً مسدود است؛ تصاویر معرفی از رابط واقعی با داده‌های نمایشی ساخته شده‌اند.
+EN:
+- Package: ir.hamidyarali.vaultblue (main APK; spare builds: ir.hamidyarali.vaultblue.app / ir.yarali.vaultblue) | Version 1.0.0 (versionCode 10000) | minSdk 24 (Android 7.0) | targetSdk 34
+- Signed with this app's own dedicated release key (v1+v2+v3). Certificate SHA-256:
+  da4108a44aa3ef7b5b887e8580fdf59e151db0603fda36632f498dcc8415ebe3
+- No <uses-permission> is declared; the app is fully offline and collects/transmits no data. No ads, no in-app purchases.
+- This is a utility app (not a game). Content, texts and icon are original; open-source components are credited in the repository (LICENSES.txt).
+- Quick test: open the app > "Create my vault" > enter and confirm a master password > write down the recovery key (type the last 4-character group and tick the box) > Vault tab > "+" > "Password / Login" > Save. The Authenticator tab shows 2-step codes; the Tools tab has the generator.
+- Note: screenshots inside the app are intentionally blocked (FLAG_SECURE) to protect users' secrets; the store images were rendered from the real UI with fictional demo data.
+
+--------------------------------------------------------------------------------
+ ۸) پیشنهاد دسته‌بندی و کلیدواژه  /  Suggested category & keywords (اختیاری / optional)
+--------------------------------------------------------------------------------
+دسته / Category:  ابزارها یا امنیت (Tools / Security) — هر کدام که پنل پیشنهاد می‌دهد.
+کلیدواژه‌ها: مدیریت رمز، گاوصندوق رمز، رمز ساز، کد دومرحله‌ای، امنیت، رمزگذاری، آفلاین
+Keywords: password manager, vault, password generator, 2FA, TOTP, security, encryption, offline
+
+رده‌بندی سنی را خودتان در پنل انتخاب کنید (این برنامه خشونت، محتوای بزرگسال یا خرید درون‌برنامه‌ای ندارد).
+You choose the age rating yourself in the console.
+
+تصاویر: پوشهٔ Screenshots/fa و Screenshots/en — همه ۱۶۰۰×۹۰۰ ؛ آیکون: Screenshots/logo-512.png و logo-1024.png.
+Images: Screenshots/fa and Screenshots/en — all 1600x900; icon: logo-512.png / logo-1024.png.
+
+--------------------------------------------------------------------------------
+ ۹) یادآوری قوانین بازار  /  Market-rules reminder
+--------------------------------------------------------------------------------
+- بررسی و انتشار معمولاً تا ۳ روز کاری طول می‌کشد؛ پنج‌شنبه و جمعه روز کاری حساب نمی‌شوند.
+  Review/release normally takes up to 3 working days; Thursday and Friday are not working days.
+- پیام‌های بازبینی به ایمیل ثبت‌شدهٔ توسعه‌دهنده فرستاده می‌شود؛ آن را بررسی کنید.
+  Review messages go to the developer's registered email; check it.
+- بازار/مایکت همان کلید امضا را برای همهٔ بروزرسانی‌های بعدی لازم دارند. کلید را نگه دارید.
+  Updates must be signed with the same key. Keep the key safe.
+- در نام برنامه قیمت، امتیاز، ایموجی و نماد ننویسید (نام‌های بالا رعایت شده‌اند).
+- «نام بسته» پس از انتشار هرگز قابل تغییر نیست. اگر بازار گفت نام بسته تکراری است، APK یدکی بعدی را آپلود کنید
+  (سه APK یکسان‌اند و فقط نام بسته‌شان فرق دارد؛ فقط یکی را منتشر کنید).
+  If the store says the package name is taken, upload the next spare APK. The package name can never be changed after release.
+- این فایل مشخصات دقیق فیلدهای پنل‌ها را نمی‌داند؛ اگر پنل محدودیت متفاوتی (طول متن، تعداد تصویر) نشان داد همان را رعایت کنید.
+================================================================================

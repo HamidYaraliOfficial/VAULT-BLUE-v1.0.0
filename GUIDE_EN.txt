@@ -1,0 +1,60 @@
+VAULT BLUE v1.0.0 — GUIDE (English)
+===================================
+
+1. INSTALL ON A PHONE
+   - Copy APK/vault-blue-1.0.0-release.apk to the phone (cable, cloud, messenger).
+   - Open it. Android asks to allow "install unknown apps" for the app you opened it from; allow it once.
+   - Optional integrity check: the SHA-256 in APK/vault-blue-1.0.0-release.apk.sha256 must match
+     (Linux/macOS: sha256sum file.apk; Windows PowerShell: Get-FileHash file.apk).
+   - Requires Android 7.0+ (API 24). The app needs no permissions and no internet.
+
+2. FIRST RUN
+   - Create the vault with a long master password (a passphrase of 4-5 words is good).
+   - Write the RECOVERY KEY on paper, type its last group and tick the box. Without the master password AND the recovery
+     key nobody can open the vault. Then make a first encrypted backup (Settings -> Backup & restore) and run "test restore".
+   - Screenshots inside the app are blocked on purpose (FLAG_SECURE).
+
+3. IF THE APP SHOWS A STATUS / ERROR PAGE
+   It lists the loading stage, the error, the WebView (Chrome) version and WebAssembly/WebCrypto state. Please send a screenshot
+   (use another phone or the system screen recorder from outside the app). Updating "Android System WebView" in Google Play
+   or the store usually fixes old-WebView problems.
+
+4. UPLOAD TO CAFE BAZAAR / MYKET
+   - Use APK/vault-blue-1.0.0-release.apk (already signed with the dedicated release key). Do not re-sign it.
+   - Open Store/Bazaar_Myket_Texts.txt: it has the Persian/English names, short and full descriptions, the reviewer note
+     and the market rules. Copy each block into the matching field.
+   - Images: Screenshots/fa and Screenshots/en (1600x900). Icon: Screenshots/logo-512.png (or logo-1024.png).
+   - Review normally takes up to 3 working days (Thursday and Friday are not working days). Messages go to your developer email.
+   - Choose the age rating yourself. Choose the category (Tools / Security).
+   - Every future update MUST be signed with the same key (Keystore/).
+
+5. REBUILD FROM SOURCE
+   See Source/README.md. Short version:  npm ci && npm run test:unit && npm run build:web, then either
+   (a) the offline pipeline:  VB_TOOLS=/path/to/tools node scripts/build-apk.mjs   (needs apktool 2.11.1, uber-apk-signer 1.3.0,
+       and apt packages dalvik-exchange libandroid-23-java apksigner zipalign), or
+   (b) Gradle / Android Studio (android/) or GitHub Actions — written but NOT executed in the environment that built this release.
+   Release signing: scripts/make-keystore.mjs creates a dedicated key; the build refuses to use the debug key.
+
+6. THE SIGNING KEY (Keystore/)
+   - Created inside the cloud build environment (RSA 4096, valid ~30 years). If you want a key that never left your own machine,
+     run `npm run keystore` locally and rebuild/sign — but then updates must always use that key.
+   - Never commit *.jks or keystore.properties (they are in .gitignore). Never post the password in chats, issues or logs.
+   - Keep two offline backups. Losing the key = no more updates under the same package name.
+
+7. LIMITATIONS (honest)
+   Not included: fingerprint/face unlock, Autofill, Passkeys, online sync / family / team vaults, online breach lookup (offline
+   common-password list only), scheduled backups, root detection, live-camera QR scan (QR from image only), AAB bundle.
+   Security: while the vault is unlocked, secrets live in WebView JavaScript memory and cannot be reliably wiped; the clipboard
+   clearing is best effort; the app cannot protect a rooted/compromised phone or a weak master password.
+   Testing: unit + headless-Chromium end-to-end tests only; never run on a real device or emulator by the builder.
+
+8. PACKAGE NAME ALREADY TAKEN ("the package name was already chosen by another app")
+   The first build used com.hamidyarali.vaultblue, which Cafe Bazaar reported as taken. The APKs are now built with:
+     APK/vault-blue-1.0.0-release.apk                 -> ir.hamidyarali.vaultblue         (MAIN - try this first)
+     APK/Spare/vault-blue-1.0.0-release-B.apk         -> ir.hamidyarali.vaultblue.app     (spare)
+     APK/Spare/vault-blue-1.0.0-release-C.apk         -> ir.yarali.vaultblue              (spare)
+   The three are identical apart from the package name, signed with the same key. Publish ONLY ONE of them: the package name can
+   never be changed after release, and each one is a separate app for Android (separate data, separate updates).
+   If Bazaar or Myket rejects the name again, use the next spare, or rebuild with your own name:
+   VB_APP_ID=your.package.name node scripts/build-apk.mjs   (lowercase letters, digits, dots; e.g. ir.yourname.vaultblue).
+   Not tested on a device: the package-name change was verified in the APK manifest only.
